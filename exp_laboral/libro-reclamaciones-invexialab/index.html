@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libro de Reclamaciones Virtual</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Libro de Reclamaciones Virtual conforme a las directivas de INDECOPI para la presentación de quejas y reclamos de manera digital.">
+  <!-- FontAwesome Icons for modern aesthetic -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BOTÓN FLOTANTE PARA CAMBIAR TEMA (MODO OSCURO / CLARO) -->
+  <div style="position: fixed; top: 1.5rem; right: 1.5rem; z-index: 100;">
+    <button class="theme-toggle" id="theme-toggle-btn">
+      <i class="fa-solid fa-moon"></i> <span>Modo Oscuro</span>
+    </button>
+  </div>
+
+  <header>
+    <div class="brand-container">
+      <div class="brand-info">
+        <h1 class="brand-title">Libro de Reclamaciones</h1>
+        <p class="brand-subtitle">Conforme al Reglamento del Libro de Reclamaciones del Perú (D.S. N° 011-2011-PCM)</p>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         DATOS DE LA EMPRESA (EDITABLES POR EL USUARIO)
+         ========================================== -->
+    <div class="company-details-card">
+      <div>
+        <strong>RAZÓN SOCIAL</strong>
+        <span id="comp-name">LABORATORIO DE INVESTIGACION & EXPERIENCIA</span>
+      </div>
+      <div>
+        <strong>RUC</strong>
+        <span id="comp-ruc">20614172330</span>
+      </div>
+      <div>
+        <strong>DIRECCIÓN FISCAL</strong>
+        <span id="comp-address">Av. Los Faisanes 1095, Santiago de Surco, Lima</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INDICADOR DE PASOS -->
+    <div class="form-steps">
+      <div class="step-indicator active" data-step="1">
+        <div class="step-number">1</div>
+        <div class="step-label">Consumidor</div>
+      </div>
+      <div class="step-indicator" data-step="2">
+        <div class="step-number">2</div>
+        <div class="step-label">Bien Contratado</div>
+      </div>
+      <div class="step-indicator" data-step="3">
+        <div class="step-number">3</div>
+        <div class="step-label">Reclamación</div>
+      </div>
+      <div class="step-indicator" data-step="4">
+        <div class="step-number">4</div>
+        <div class="step-label">Validación</div>
+      </div>
+    </div>
+
+    <!-- TARJETA DEL FORMULARIO CENTRAL -->
+    <div class="form-card">
+      <form id="reclamaciones-form" novalidate>
+
+        <!-- PASO 1: DATOS DEL CONSUMIDOR -->
+        <div class="form-section active" id="step-1-section">
+          <h2 class="section-title"><i class="fa-solid fa-user"></i> 1. Identificación del Consumidor</h2>
+
+          <div class="form-grid">
+            <!-- Tipo de Documento -->
+            <div class="form-group col-4">
+              <label for="doc-type" class="required">Tipo Documento</label>
+              <select id="doc-type" required>
+                <option value="DNI">DNI (8 dígitos)</option>
+                <option value="CE">C.E. (9 dígitos)</option>
+                <option value="RUC">RUC (11 dígitos)</option>
+                <option value="Pasaporte">Pasaporte</option>
+              </select>
+            </div>
+
+            <!-- Número de Documento -->
+            <div class="form-group col-8">
+              <label for="doc-number" class="required">Número de Documento</label>
+              <input type="text" id="doc-number" placeholder="Ingrese número de documento" required>
+              <span class="error-message" id="doc-error">El número de documento no tiene un formato válido.</span>
+            </div>
+
+            <!-- Nombres y Apellidos / Razón Social -->
+            <div class="form-group col-12">
+              <label for="fullname" class="required">Nombres y Apellidos / Razón Social</label>
+              <input type="text" id="fullname" placeholder="Escriba sus nombres completos" required>
+              <span class="error-message">Este campo es obligatorio.</span>
+            </div>
+
+            <!-- Teléfono/Celular -->
+            <div class="form-group col-6">
+              <label for="phone" class="required">Teléfono / Celular</label>
+              <input type="tel" id="phone" placeholder="Ej: 987654321" required>
+              <span class="error-message">Este campo es obligatorio y debe tener un formato numérico.</span>
+            </div>
+
+            <!-- Correo Electrónico -->
+            <div class="form-group col-6">
+              <label for="email" class="required">Correo Electrónico (Para recibir respuesta)</label>
+              <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+              <span class="error-message">Ingrese un correo electrónico válido.</span>
+            </div>
+
+            <!-- Domicilio -->
+            <div class="form-group col-12">
+              <label for="address" class="required">Domicilio (Dirección Completa)</label>
+              <input type="text" id="address"
+                placeholder="Av / Calle / Jr, Nro, Dpto, Distrito, Provincia, Departamento" required>
+              <span class="error-message">El domicilio es necesario para el descargo formal.</span>
+            </div>
+
+            <!-- Minor of Age Toggle -->
+            <div class="form-group col-12">
+              <div class="checkbox-group">
+                <label class="custom-option">
+                  <input type="checkbox" id="is-minor">
+                  <span>¿Es menor de edad? (Se requiere ingresar datos del Padre/Madre o Apoderado)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- PANEL CONDICIONAL DE APODERADO -->
+            <div class="conditional-panel" id="minor-panel">
+              <h3 style="font-size: 1rem; font-weight:600; margin-bottom: 1rem; color: var(--accent);">
+                <i class="fa-solid fa-user-shield"></i> Datos del Padre, Madre o Apoderado
+              </h3>
+              <div class="form-grid">
+                <div class="form-group col-6">
+                  <label for="parent-name" class="required">Nombre Completo del Apoderado</label>
+                  <input type="text" id="parent-name" placeholder="Nombres del adulto a cargo">
+                  <span class="error-message">Los datos del apoderado son requeridos para menores de edad.</span>
+                </div>
+                <div class="form-group col-3">
+                  <label for="parent-doc-type" class="required">Tipo Doc.</label>
+                  <select id="parent-doc-type">
+                    <option value="DNI">DNI</option>
+                    <option value="CE">C.E.</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                  </select>
+                </div>
+                <div class="form-group col-3">
+                  <label for="parent-doc-number" class="required">Nro Documento</label>
+                  <input type="text" id="parent-doc-number" placeholder="Nro doc.">
+                  <span class="error-message">Formato no válido.</span>
+                </div>
+                <div class="form-group col-6">
+                  <label for="parent-phone" class="required">Teléfono de Contacto</label>
+                  <input type="tel" id="parent-phone" placeholder="Ej: 987654321">
+                  <span class="error-message">Teléfono obligatorio.</span>
+                </div>
+                <div class="form-group col-6">
+                  <label for="parent-email" class="required">Correo del Apoderado</label>
+                  <input type="email" id="parent-email" placeholder="ejemplo.apoderado@correo.com">
+                  <span class="error-message">Correo electrónico no válido.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 2: IDENTIFICACIÓN DEL BIEN CONTRATADO -->
+        <div class="form-section" id="step-2-section">
+          <h2 class="section-title"><i class="fa-solid fa-bag-shopping"></i> 2. Identificación del Bien Contratado</h2>
+
+          <div class="form-grid">
+            <!-- Tipo de Bien -->
+            <div class="form-group col-6">
+              <label class="required">Tipo de Bien Contratado</label>
+              <div class="radio-group">
+                <label class="custom-option">
+                  <input type="radio" name="asset-type" value="Producto" checked>
+                  <span>Proyectos de Investigación</span>
+                </label>
+                <label class="custom-option">
+                  <input type="radio" name="asset-type" value="Servicio">
+                  <span>Incubación de startups</span>
+                </label>
+                <label class="custom-option">
+                  <input type="radio" name="asset-type" value="Servicio">
+                  <span>Retención y experiencia del cliente</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Monto Reclamado -->
+            <div class="form-group col-6">
+              <label for="claimed-amount">Monto Reclamado (S/.) (Opcional)</label>
+              <input type="number" id="claimed-amount" placeholder="0.00" min="0" step="0.01">
+              <span class="helper-text">Indicar el valor monetario del bien objeto del reclamo si aplica.</span>
+            </div>
+
+            <!-- Descripción del Bien -->
+            <div class="form-group col-12">
+              <label for="asset-description" class="required">Descripción del Producto o Servicio</label>
+              <textarea id="asset-description" placeholder="Describa brevemente el producto o servicio adquirido..."
+                required></textarea>
+              <span class="error-message">Describa qué producto o servicio originó la disconformidad.</span>
+              <div class="helper-text">
+                <span>Sea lo más específico posible.</span>
+                <span id="desc-char-count">0 / 200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 3: DETALLE DE LA RECLAMACIÓN Y PEDIDO -->
+        <div class="form-section" id="step-3-section">
+          <h2 class="section-title"><i class="fa-solid fa-circle-exclamation"></i> 3. Detalle de Reclamación y Pedido
+          </h2>
+
+          <div class="form-grid">
+            <!-- Tipo de Disconformidad -->
+            <div class="form-group col-12">
+              <label class="required">Tipo de Incidencia</label>
+              <div class="radio-group">
+                <label class="custom-option">
+                  <input type="radio" name="claim-type" value="Reclamo" checked>
+                  <span><strong>Reclamo:</strong> Disconformidad relacionada directamente a los productos o servicios
+                    adquiridos.</span>
+                </label>
+              </div>
+              <div class="radio-group" style="margin-top: -0.5rem;">
+                <label class="custom-option">
+                  <input type="radio" name="claim-type" value="Queja">
+                  <span><strong>Queja:</strong> Disconformidad que no tiene que ver con los bienes, sino con el malestar
+                    en la atención al cliente.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Detalle de la reclamación -->
+            <div class="form-group col-12">
+              <label for="claim-detail" class="required">Detalle de la Queja o Reclamo</label>
+              <textarea id="claim-detail" maxlength="5000" placeholder="Escriba los hechos ocurridos detalladamente..."
+                required></textarea>
+              <span class="error-message">Este campo es obligatorio para procesar el reclamo.</span>
+              <div class="helper-text">
+                <span>Máx. 5000 caracteres.</span>
+                <span>Caracteres restantes: <strong id="idDetalleRestantes">5000</strong></span>
+              </div>
+            </div>
+
+            <!-- Pedido o solicitud -->
+            <div class="form-group col-12">
+              <label for="claim-request" class="required">Pedido del Consumidor (Solución Solicitada)</label>
+              <textarea id="claim-request" maxlength="5000"
+                placeholder="Escriba qué solicita como solución a su incidencia..." required></textarea>
+              <span class="error-message">Especifique qué acción solicita de nuestra parte.</span>
+              <div class="helper-text">
+                <span>Máx. 5000 caracteres.</span>
+                <span>Caracteres restantes: <strong id="idPedidoRestantes">5000</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 4: CONSENTIMIENTO Y ENVÍO -->
+        <div class="form-section" id="step-4-section">
+          <h2 class="section-title"><i class="fa-solid fa-clipboard-check"></i> 4. Declaración Jurada y Políticas</h2>
+
+          <div class="form-grid">
+            <div class="form-group col-12"
+              style="background-color: var(--bg-secondary); border-radius: var(--border-radius-md); padding: 1.5rem; border: 1px solid var(--glass-border);">
+              <p style="font-size: 0.9rem; margin-bottom: 1.25rem; text-align: justify; color: var(--text-secondary);">
+                Destinatario: consumidor o proveedor o INDECOPI según corresponda.<br>
+                * La formulación de reclamo no impide acudir a otras vias de solución de controversias ni es requisito
+                previo para interponer una denuncia ante el INDECOPI.<br>
+                * El proveedor deberá dar respuesta al reclamo en un plazo no mayor a quince (15) días hábiles
+                improrrogables.
+              </p>
+
+              <!-- Checkbox Declaración Jurada -->
+              <div class="checkbox-group" style="flex-direction: column; gap: 0.8rem;">
+                <label class="custom-option" style="align-items: flex-start;">
+                  <input type="checkbox" id="chk-declaration" required style="margin-top: 0.2rem;">
+                  <span style="font-size: 0.9rem; color: var(--text-primary);">
+                    Declaro bajo juramento que la información proporcionada es verdadera y asumo la responsabilidad de
+                    la misma.
+                  </span>
+                </label>
+
+                <!-- Checkbox Políticas de Privacidad -->
+                <label class="custom-option" style="align-items: flex-start;">
+                  <input type="checkbox" id="chkPoliticaPrivacidad" required style="margin-top: 0.2rem;">
+                  <span style="font-size: 0.9rem; color: var(--text-primary);">
+                    Acepto las <a href="#" id="open-privacy-modal"
+                      style="color: var(--accent); text-decoration: underline;">Políticas de Privacidad</a> y autorizo
+                    el tratamiento de mis datos personales para la atención del presente reclamo.
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLES DE NAVEGACIÓN -->
+        <div class="form-navigation">
+          <button type="button" class="btn btn-secondary" id="btn-back" disabled>
+            <i class="fa-solid fa-arrow-left"></i> Anterior
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-next">
+            Siguiente <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Libro de Reclamaciones Virtual - Todos los derechos reservados.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;">Desarrollado en cumplimiento con la Ley N° 29571 - Código de
+      Protección y Defensa del Consumidor del Perú.</p>
+  </footer>
+
+  <!-- ==========================================
+       MODAL DE ÉXITO (CONFIRMACIÓN DE RECLAMO)
+       ========================================== -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal-content">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2 style="margin-bottom: 0.5rem; color: var(--text-primary);">¡Reclamación Registrada!</h2>
+      <p style="color: var(--text-secondary); font-size: 0.95rem;">Hemos procesado exitosamente tu disconformidad. Se ha
+        enviado una copia detallada a tu correo electrónico.</p>
+
+      <div class="claim-code-box" id="success-code">REC-2026-0001</div>
+
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Conserva este número de reclamo. De conformidad con las leyes peruanas, te brindaremos una respuesta formal en
+        un plazo máximo de 15 días hábiles.
+      </p>
+
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <button class="btn btn-primary" id="btn-print-receipt">
+          <i class="fa-solid fa-file-pdf"></i> Imprimir / Guardar PDF
+        </button>
+        <button class="btn btn-secondary" id="btn-close-success">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL DE POLÍTICAS DE PRIVACIDAD
+       ========================================== -->
+  <div class="modal-overlay" id="privacy-modal">
+    <div class="modal-content" style="max-width: 750px; text-align: left; max-height: 80vh; overflow-y: auto;">
+      <button class="modal-close" id="btn-close-privacy">&times;</button>
+      <h2
+        style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; color: var(--text-primary);">
+        Políticas de Privacidad y Tratamiento de Datos Personales
+      </h2>
+      <div
+        style="font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 1rem; text-align: justify;">
+        <p><strong>1. Identidad y Domicilio del Responsable:</strong></p>
+        <p>La entidad responsable del tratamiento de los datos recabados en este formulario es la empresa indicada en la
+          cabecera (en adelante, "El Proveedor"), con el RUC y dirección fiscal especificados en la parte superior del
+          sitio web.</p>
+
+        <p><strong>2. Finalidad del Tratamiento de Datos:</strong></p>
+        <p>Los datos de carácter personal que usted nos proporciona mediante este formulario serán tratados
+          exclusivamente con la finalidad de gestionar, tramitar, evaluar e investigar su Reclamo o Queja interpuesta,
+          así como realizar las comunicaciones requeridas legalmente de acuerdo a los plazos fijados por INDECOPI.</p>
+
+        <p><strong>3. Datos Personales de Obligatorio Registro:</strong></p>
+        <p>Para llevar a cabo la finalidad descrita, es obligatorio registrar los datos identificativos y de contacto
+          (Nombres, DNI/CE, Domicilio, Correo Electrónico, Teléfono). El no proporcionar estos datos imposibilitará
+          tramitar válidamente su solicitud o enviarle la resolución del caso.</p>
+
+        <p><strong>4. Datos de Menores de Edad:</strong></p>
+        <p>En caso de que el reclamante sea menor de edad, el tratamiento de sus datos personales estará sujeto al
+          previo consentimiento otorgado de forma expresa por su padre, madre o apoderado legal en el campo
+          correspondiente.</p>
+
+        <p><strong>5. Derechos ARCO:</strong></p>
+        <p>Usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO) conforme a la Ley
+          N° 29733 (Ley de Protección de Datos Personales de Perú) enviando una solicitud formal a la dirección física o
+          electrónica de la empresa proveedora.</p>
+      </div>
+      <div style="margin-top: 2rem; text-align: right;">
+        <button class="btn btn-primary" id="btn-accept-privacy">Aceptar y Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SECCIÓN DE IMPRESIÓN OFICIAL (INVISIBLE EN PANTALLA, APARECE EN IMPRESIÓN)
+       ========================================================================== -->
+  <div id="printable-claim-receipt">
+    <!-- Encabezado Oficial -->
+    <div class="print-header">
+      <div class="print-header-left">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 2px;">LIBRO DE RECLAMACIONES</h2>
+        <p style="font-size: 9pt; margin-bottom: 8px;">De conformidad con el D.S. N° 011-2011-PCM</p>
+        <p style="font-size: 10pt;"><strong>Proveedor:</strong> <span id="pr-comp-name">LABORATORIO DE INVESTIGACION &
+            EXPERIENCIA E.I.R.L.</span>
+        </p>
+        <p style="font-size: 10pt;"><strong>RUC:</strong> <span id="pr-comp-ruc">20614172330</span></p>
+        <p style="font-size: 10pt;"><strong>Dirección:</strong> <span id="pr-comp-address">Av. Los Faisanes 1095,
+            Santiago de Surco, Lima</span></p>
+      </div>
+      <div class="print-header-right">
+        <h3 style="font-size: 11pt; font-weight: bold; margin-bottom: 4px;">HOJA DE RECLAMACIÓN</h3>
+        <p style="font-size: 10pt; font-weight: bold; color: #ef4444;">N° <span id="pr-code">REC-2026-0001</span></p>
+        <p style="font-size: 9pt; margin-top: 8px;"><strong>Fecha:</strong> <span id="pr-date">27/05/2026</span></p>
+      </div>
+    </div>
+
+    <!-- 1. Datos del Consumidor -->
+    <div class="print-section">
+      <div class="print-section-title">1. Identificación del Consumidor Reclamante</div>
+      <div class="print-grid">
+        <div class="print-cell print-cell-8">
+          <strong>Nombres y Apellidos / Razón Social</strong>
+          <span id="pr-fullname">Juan Pérez Gómez</span>
+        </div>
+        <div class="print-cell print-cell-4">
+          <strong>Documento Identidad</strong>
+          <span id="pr-doc-type-num">DNI - 44556677</span>
+        </div>
+        <div class="print-cell print-cell-12">
+          <strong>Domicilio Completo</strong>
+          <span id="pr-address">Calle Los Cedros 456, Lince, Lima</span>
+        </div>
+        <div class="print-cell print-cell-6">
+          <strong>Teléfono / Celular</strong>
+          <span id="pr-phone">999888777</span>
+        </div>
+        <div class="print-cell print-cell-6">
+          <strong>Correo Electrónico</strong>
+          <span id="pr-email">juan.perez@email.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.1. Subsección Apoderado si aplica -->
+    <div class="print-section" id="pr-minor-section" style="display: none;">
+      <div class="print-section-title">1.1. Identificación del Padre, Madre o Apoderado (Menor de Edad)</div>
+      <div class="print-grid">
+        <div class="print-cell print-cell-8">
+          <strong>Nombre del Apoderado</strong>
+          <span id="pr-parent-name">-</span>
+        </div>
+        <div class="print-cell print-cell-4">
+          <strong>Documento Apoderado</strong>
+          <span id="pr-parent-doc">-</span>
+        </div>
+        <div class="print-cell print-cell-6">
+          <strong>Teléfono</strong>
+          <span id="pr-parent-phone">-</span>
+        </div>
+        <div class="print-cell print-cell-6">
+          <strong>Correo Electrónico</strong>
+          <span id="pr-parent-email">-</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Bien Contratado -->
+    <div class="print-section">
+      <div class="print-section-title">2. Identificación del Bien Contratado</div>
+      <div class="print-grid">
+        <div class="print-cell print-cell-4">
+          <strong>Tipo de Bien</strong>
+          <span id="pr-asset-type">Producto</span>
+        </div>
+        <div class="print-cell print-cell-4">
+          <strong>Monto Reclamado</strong>
+          <span id="pr-claimed-amount">S/. 0.00</span>
+        </div>
+        <div class="print-cell print-cell-4">
+          <strong>Descripción</strong>
+          <span id="pr-asset-description">-</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Detalle de Incidencia -->
+    <div class="print-section">
+      <div class="print-section-title">3. Detalle de la Reclamación y Pedido del Consumidor</div>
+      <div class="print-grid">
+        <div class="print-cell print-cell-12">
+          <strong>Tipo de Incidencia</strong>
+          <span id="pr-claim-type" style="font-weight: bold;">RECLAMO</span>
+        </div>
+        <div class="print-cell print-cell-12" style="min-height: 100px;">
+          <strong>Detalle (Explicación de Hechos)</strong>
+          <p id="pr-claim-detail" style="margin-top: 4px; text-align: justify;"></p>
+        </div>
+        <div class="print-cell print-cell-12" style="min-height: 80px;">
+          <strong>Pedido (Acción Concreta Solicitada)</strong>
+          <p id="pr-claim-request" style="margin-top: 4px; text-align: justify;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firmas -->
+    <div class="print-signature-area">
+      <div class="print-signature-box">
+        <br><br>
+        <strong>Firma del Consumidor / Apoderado</strong>
+        <p style="font-size: 8pt; color: #4b5563; margin-top: 4px;">Enviado digitalmente bajo aceptación de condiciones
+        </p>
+      </div>
+      <div class="print-signature-box">
+        <br><br>
+        <strong>Firma del Proveedor (Recepción)</strong>
+        <p style="font-size: 8pt; color: #4b5563; margin-top: 4px;">Recibido de forma automatizada por sistema</p>
+      </div>
+    </div>
+
+    <!-- Declaración e Info Legal -->
+    <div class="print-footer-info">
+      * La formulación del reclamo en esta hoja no impide acudir a otras vías de solución de controversias ni es
+      requisito previo para interponer una denuncia ante el INDECOPI.
+      <br>
+      * El proveedor deberá dar respuesta al reclamo en un plazo no mayor a quince (15) días hábiles improrrogables, de
+      acuerdo a la Ley N° 29571 y modificatorias.
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

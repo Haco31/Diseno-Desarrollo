@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ranencio te dará los tips para vivir tranquilo y en paz contigo mismo, aplicando el pinchismo.">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <title>Ranencio | Consejos de vida y filosofía práctica 2026</title>
+</head>
+
+<body>
+
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+    <header>
+        <img class="img-ranencio" src="./Imagenes/pepe.png"
+            alt="Ilustración de Ranencio, el Gurú del Pinchismo, sonriendo con expresión entusiasta">
+        <h1 class="titulo">Ranencio - Gurú del Pinchismo</h1>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Sobre Ranencio</a></li>
+                <li><a href="#titulo-contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenido-principal">
+        <section>
+            <article>
+                <h2>Filosofía de vida 1</h2>
+                <p>La vida es como una caja de chocolates, nunca sabes lo que te va a tocar</p>
+                <p>Si la vida te da limones, pide sal y tequila</p>
+            </article>
+            <article>
+                <h2>Filosofía de vida 2</h2>
+                <p>Si haces mal, te juzgan. Si haces bien, te juzgan. Mejor haz lo que se te pegue la gana
+                </p>
+                <p>Es mejor darle la razón a la gente que discutir con ella, al final, la razón no te da de comer</p>
+            </article>
+        </section>
+
+        <aside>Publicidad</aside>
+
+        <div class="tabla-contenedor">
+            <table>
+                <caption>Cuadro de situaciones y filosofías</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Semana</th>
+                        <th scope="col">Situación</th>
+                        <th scope="col">Refrán</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Día 1</th>
+                        <td>Hablan mal de ti</td>
+                        <td>No vives del comentario de la gente</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Día 2</th>
+                        <td>Te cae mal alguien</td>
+                        <td>Caras vemos, más abajo no sabemos</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <section class="contacto" aria-labelledby="titulo-contacto">
+            <h2 id="titulo-contacto">Contacto</h2>
+            <form action="/procesar" method="post">
+                <fieldset>
+                    <legend>Información personal</legend>
+                    <div>
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+" title="Solo se permiten letras" minlength="3"
+                            maxlength="30" required>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" minlength="8" required>
+                    </div>
+                    <div>
+                        <label for="confirm-password">Confirmar Password</label>
+                        <input type="password" id="confirm-password" name="confirm-password" required>
+                    </div>
+                    <div>
+                        <label for="country">País</label>
+                        <select name="country" id="country" required>
+                            <option value="" disabled selected>Seleccione un país</option>
+                            <option value="ARG">Argentina</option>
+                            <option value="BRA">Brasil</option>
+                            <option value="CHI">Chile</option>
+                            <option value="COL">Colombia</option>
+                            <option value="ECU">Ecuador</option>
+                            <option value="PER">Perú</option>
+                            <option value="VEN">Venezuela</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="telefono">Telefono</label>
+                        <input type="tel" id="telefono" name="telefono" autocomplete="tel" pattern="\d{9}"
+                            title="El teléfono debe tener 9 dígitos" aria-describedby="telHelp" required>
+                        <small id="telHelp">Debe contener al menos 9 digitos numéricos</small>
+                    </div>
+                    <div>
+                        <fieldset>
+                            <legend>Método de Pago</legend>
+                            <label for="card">
+                                <input type="radio" id="card" name="payment" value="card" required>
+                                Tarjeta de crédito o Débito
+                            </label>
+                            <label for="transfer">
+                                <input type="radio" id="transfer" name="payment" value="transfer">
+                                Transferencia bancaria
+                            </label>
+                        </fieldset>
+                    </div>
+                    <div>
+                        <fieldset>
+                            <legend>Intereses</legend>
+                            <label for="dia">
+                                <input type="checkbox" id="dia" name="interest[]" value="dia">
+                                Consejos del día
+                            </label>
+                            <label for="futuro">
+                                <input type="checkbox" id="futuro" name="interest[]" value="futuro">
+                                Que te depara el futuro
+                            </label>
+                            <label for="comun">
+                                <input type="checkbox" id="comun" name="interest[]" value="comun">
+                                Frase común
+                            </label>
+                        </fieldset>
+                    </div>
+
+                    <div>
+                        <label for="mensaje">Mensaje</label>
+                        <textarea name="mensaje" id="mensaje" rows="5" autocomplete="off" minlength="10"
+                            inputmode="text" maxlength="100" placeholder="Cuando hay críticas, es por que piedras trae"
+                            required></textarea>
+                    </div>
+                    <div>
+                        <label>
+                            <input type="checkbox" name="terminos" required>
+                            Acepto los <a href="/terminos">terminos y condiciones</a>
+                        </label>
+                    </div>
+                    <div>
+                        <button type="submit">Enviar</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+    </main>
+
+
+
+    <footer>
+        <p>Harol Contreras &copy; 2026</p>
+    </footer>
+</body>
+
+</html>
