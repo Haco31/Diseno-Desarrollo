@@ -2,7 +2,7 @@
 // CONFIGURACIÓN GLOBAL
 // ==========================================
 // URL de Google Apps Script (sirve para todos los formularios)
-const scriptURL = 'https://script.google.com/macros/s/AKfycbySeGcVBwBYp3oXMGFz2qr6wiI7nM3CSGriR6VM4IAqlNfVIRWlluvUuP_kSGHvqxYo/exec';
+const scriptURL = 'URL del sheet de drive que se usara como base de datos';
 
 // ==========================================
 // MENÚ HAMBURGUESA
