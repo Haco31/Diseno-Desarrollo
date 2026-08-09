@@ -5,7 +5,7 @@
  */
 
 // [CONFIGURACIÓN] URL de Google Apps Script Web App
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzVMQsMYjekCUY6e0TTP124-xOcbr5KL4PonRVmEzGGihFeo-eliVX8QKZu5TVhE-EP/exec";
+const GOOGLE_SCRIPT_URL = "URL google sheets";
 
 document.addEventListener('DOMContentLoaded', () => {
   // --- ELEMENTOS DEL DOM ---
